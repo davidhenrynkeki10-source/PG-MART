@@ -1,37 +1,61 @@
 import type { CSSProperties } from 'react';
 
-export type Shop = { id: string; n: string; c: string; e: string; t: string; f: number; r: number; g: [string, string] };
-export type Product = { id: string; s: string; n: string; p: number; e: string };
+export type Shop = { id: string; n: string; c: string; e: string; t: string; f: number; r?: number; g: [string, string] };
+export type Product = { id: string; s: string; c: string; n: string; p: number; e: string };
 
-export const CATS = ['All', 'Groceries', 'Pharmacy', 'Food', 'Drinks', 'Household'];
-
-export const CAT_ICON: Record<string, string> = { All: '✨', Groceries: '🥬', Pharmacy: '💊', Food: '🍲', Drinks: '🥤', Household: '🧴' };
+export const CATS = ['All', 'Shawarma', 'Small chops', 'Rice & pasta', 'Pastries', 'Grills & sides', 'Barbecue', 'Drinks'];
+export const CAT_ICON: Record<string, string> = { All: '✨', Shawarma: '🌯', 'Small chops': '🍢', 'Rice & pasta': '🍛', Pastries: '🥧', 'Grills & sides': '🍗', Barbecue: '🔥', Drinks: '🥤' };
 
 export const SHOPS: Shop[] = [
-  { id: 'fresh', n: 'Pearl Fresh Market', c: 'Groceries', e: '🥬', t: '15–25 min', f: 300, r: 4.8, g: ['#d9f2dc', '#a9e0b3'] },
-  { id: 'pharm', n: 'Gardens Pharmacy', c: 'Pharmacy', e: '💊', t: '10–20 min', f: 250, r: 4.7, g: ['#dcebff', '#b3d2ff'] },
-  { id: 'mama', n: 'Mama Put Kitchen', c: 'Food', e: '🍲', t: '25–35 min', f: 400, r: 4.6, g: ['#ffe3cf', '#ffc19a'] },
-  { id: 'chill', n: 'Chill Zone Drinks', c: 'Drinks', e: '🥤', t: '15–20 min', f: 300, r: 4.5, g: ['#e4dcff', '#c8b8ff'] },
-  { id: 'home', n: 'HomeCare Stores', c: 'Household', e: '🧴', t: '20–30 min', f: 350, r: 4.4, g: ['#fff3c9', '#ffe18a'] },
+  { id: 'utalia', n: 'Utalia Food & Grill', c: 'Food', e: '🍗', t: '10–15 min', f: 1000, g: ['#ffe9b8', '#ffc857'] },
 ];
 
 export const PRODUCTS: Product[] = [
-  { id: 'p1', s: 'fresh', n: 'Fresh tomatoes (1 kg)', p: 1800, e: '🍅' },
-  { id: 'p2', s: 'fresh', n: 'Long grain rice (5 kg)', p: 9500, e: '🍚' },
-  { id: 'p3', s: 'fresh', n: 'Eggs (crate of 30)', p: 4200, e: '🥚' },
-  { id: 'p4', s: 'pharm', n: 'Paracetamol (16 tablets)', p: 700, e: '💊' },
-  { id: 'p5', s: 'pharm', n: 'Vitamin C (60 tablets)', p: 3500, e: '🍊' },
-  { id: 'p6', s: 'pharm', n: 'Hand sanitizer (250 ml)', p: 1500, e: '🧼' },
-  { id: 'p7', s: 'mama', n: 'Jollof rice and chicken', p: 3800, e: '🍛' },
-  { id: 'p8', s: 'mama', n: 'Pepper soup (catfish)', p: 4500, e: '🍲' },
-  { id: 'p9', s: 'mama', n: 'Suya wrap', p: 2500, e: '🌯' },
-  { id: 'p10', s: 'chill', n: 'Zobo (1 litre)', p: 1200, e: '🥤' },
-  { id: 'p11', s: 'chill', n: 'Bottled water (12 pack)', p: 2200, e: '💧' },
-  { id: 'p12', s: 'chill', n: 'Chapman (500 ml)', p: 1800, e: '🍹' },
-  { id: 'p13', s: 'home', n: 'Laundry detergent (2 kg)', p: 4800, e: '🧺' },
-  { id: 'p14', s: 'home', n: 'Dish soap (750 ml)', p: 1400, e: '🫧' },
-  { id: 'p15', s: 'home', n: 'Toilet tissue (10 rolls)', p: 3200, e: '🧻' },
+  { id: 'u1', s: 'utalia', c: 'Shawarma', n: 'Chicken shawarma (1 wrap)', p: 6000, e: '🌯' },
+  { id: 'u2', s: 'utalia', c: 'Shawarma', n: 'Beef shawarma (1 wrap)', p: 5000, e: '🌯' },
+  { id: 'u3', s: 'utalia', c: 'Small chops', n: 'Small chops snack pack', p: 3500, e: '🍢' },
+  { id: 'u4', s: 'utalia', c: 'Small chops', n: 'Chicken popcorn (cup or box)', p: 3000, e: '🍗' },
+  { id: 'u5', s: 'utalia', c: 'Small chops', n: 'Avocado toast', p: 4000, e: '🥑' },
+  { id: 'u6', s: 'utalia', c: 'Small chops', n: 'French toast', p: 3000, e: '🍞' },
+  { id: 'u7', s: 'utalia', c: 'Rice & pasta', n: 'Smokey jollof rice (takeout pack)', p: 1500, e: '🍛' },
+  { id: 'u8', s: 'utalia', c: 'Rice & pasta', n: 'Special fried rice (takeout pack)', p: 4000, e: '🍚' },
+  { id: 'u9', s: 'utalia', c: 'Rice & pasta', n: 'Chinese rice (takeout pack)', p: 4000, e: '🍚' },
+  { id: 'u10', s: 'utalia', c: 'Rice & pasta', n: 'Asun rice (takeout pack)', p: 3000, e: '🍚' },
+  { id: 'u11', s: 'utalia', c: 'Rice & pasta', n: 'Ofada rice and sauce (plate pack)', p: 5500, e: '🍛' },
+  { id: 'u12', s: 'utalia', c: 'Rice & pasta', n: 'White rice and signature stew', p: 1500, e: '🍚' },
+  { id: 'u13', s: 'utalia', c: 'Rice & pasta', n: 'Stir-fry pasta (takeout pack)', p: 1500, e: '🍝' },
+  { id: 'u14', s: 'utalia', c: 'Rice & pasta', n: 'Coconut pasta (takeout pack)', p: 2000, e: '🍝' },
+  { id: 'u15', s: 'utalia', c: 'Pastries', n: 'Puff puff (1 piece)', p: 120, e: '🧆' },
+  { id: 'u16', s: 'utalia', c: 'Pastries', n: 'Beef pie (1 piece)', p: 1450, e: '🥧' },
+  { id: 'u17', s: 'utalia', c: 'Pastries', n: 'Chicken pie (1 piece)', p: 1500, e: '🥧' },
+  { id: 'u18', s: 'utalia', c: 'Pastries', n: 'Doughnut (1 piece)', p: 600, e: '🍩' },
+  { id: 'u19', s: 'utalia', c: 'Grills & sides', n: 'Grilled chicken wings (7 pcs)', p: 5000, e: '🍗' },
+  { id: 'u20', s: 'utalia', c: 'Grills & sides', n: 'Grilled turkey (1 piece)', p: 8000, e: '🍗' },
+  { id: 'u21', s: 'utalia', c: 'Grills & sides', n: 'Chicken kebab (4 pcs)', p: 4000, e: '🍢' },
+  { id: 'u22', s: 'utalia', c: 'Grills & sides', n: 'Beef kebab (3 pcs)', p: 3000, e: '🍢' },
+  { id: 'u23', s: 'utalia', c: 'Grills & sides', n: 'Peppered chicken', p: 5000, e: '🍗' },
+  { id: 'u24', s: 'utalia', c: 'Grills & sides', n: 'Peppered turkey (big piece)', p: 7000, e: '🍗' },
+  { id: 'u25', s: 'utalia', c: 'Grills & sides', n: 'Asun (1 spoon)', p: 2000, e: '🌶️' },
+  { id: 'u26', s: 'utalia', c: 'Grills & sides', n: 'Stewed beef (1 piece)', p: 1000, e: '🥩' },
+  { id: 'u27', s: 'utalia', c: 'Grills & sides', n: 'Stewed ponmo (1 piece)', p: 500, e: '🥩' },
+  { id: 'u28', s: 'utalia', c: 'Grills & sides', n: 'Boiled egg', p: 500, e: '🥚' },
+  { id: 'u29', s: 'utalia', c: 'Grills & sides', n: 'Creamy coleslaw (takeout pack)', p: 1500, e: '🥗' },
+  { id: 'u30', s: 'utalia', c: 'Grills & sides', n: 'Grilled chicken salad (takeout pack)', p: 2500, e: '🥗' },
+  { id: 'u31', s: 'utalia', c: 'Barbecue', n: 'Barbecue croaker fish (standard size)', p: 20000, e: '🐟' },
+  { id: 'u32', s: 'utalia', c: 'Barbecue', n: 'Barbecue wings with a side and sauce', p: 7800, e: '🍗' },
+  { id: 'u33', s: 'utalia', c: 'Barbecue', n: 'Barbecue chicken drumstick', p: 5000, e: '🍗' },
+  { id: 'u34', s: 'utalia', c: 'Barbecue', n: 'Barbecue turkey', p: 8000, e: '🍗' },
+  { id: 'u35', s: 'utalia', c: 'Drinks', n: 'Signature zobo (1 bottle)', p: 2000, e: '🥤' },
+  { id: 'u36', s: 'utalia', c: 'Drinks', n: 'Tiger nuts drink (1 bottle)', p: 2500, e: '🥛' },
+  { id: 'u37', s: 'utalia', c: 'Drinks', n: 'Parfait (cup or bowl)', p: 4000, e: '🍨' },
+  { id: 'u38', s: 'utalia', c: 'Drinks', n: 'Fresh juice (bottle or cup)', p: 2000, e: '🧃' },
+  { id: 'u39', s: 'utalia', c: 'Drinks', n: 'Fresh smoothie (bottle or cup)', p: 3500, e: '🥤' },
+  { id: 'u40', s: 'utalia', c: 'Drinks', n: 'Mio Mio (takeout pack)', p: 1200, e: '🍽️' },
 ];
+
+export const HOT = new Set(['u1', 'u7', 'u19', 'u32', 'u35']);
+
+export const SERVICE_CHARGE = 500;
 
 export const shopById = (id: string) => SHOPS.find((s) => s.id === id);
 export const fmt = (n: number) => '₦' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');

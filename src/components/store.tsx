@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { CAT_ICON, CATS, PRODUCTS, SHOPS, fmt, gs, shopById, type Product, type Shop } from '@/lib/data';
+import { CAT_ICON, CATS, HOT, PRODUCTS, SERVICE_CHARGE, SHOPS, fmt, gs, shopById, type Product, type Shop } from '@/lib/data';
 
 type Cart = Record<string, number>;
 type Store = {
@@ -29,7 +29,8 @@ function useTotals() {
   const count = items.reduce((a, x) => a + x.n, 0);
   const shops = Array.from(new Set(items.map((x) => x.p.s)));
   const fee = shops.reduce((a, id) => a + (shopById(id)?.f ?? 0), 0);
-  return { items, sub, count, shops, fee, total: sub + fee };
+  const service = items.length ? SERVICE_CHARGE : 0;
+  return { items, sub, count, shops, fee, service, total: sub + fee + service };
 }
 
 export function Reveal({ children, i = 0 }: { children: ReactNode; i?: number }) {
@@ -136,11 +137,11 @@ function ShopCard({ s }: { s: Shop }) {
       <div className="ph" style={gs(s)}>
         <span className="em">{s.e}</span>
         <span className="pill l">{s.t}</span>
-        <span className="pill r">★ {s.r}</span>
+        {s.r && <span className="pill r">★ {s.r}</span>}
       </div>
       <div className="ci">
         <b>{s.n}</b>
-        <div className="meta"><span>{s.c}</span><span>Delivery <em>{fmt(s.f)}</em></span></div>
+        <div className="meta"><span>{s.c}</span></div>
       </div>
     </Link>
   );
@@ -164,9 +165,9 @@ export function HomeView() {
   const t = q.trim().toLowerCase();
   const m = (x: string) => x.toLowerCase().includes(t);
   const shops = SHOPS.filter((s) =>
-    (cat === 'All' || s.c === cat) && (!t || m(s.n + ' ' + s.c) || PRODUCTS.some((p) => p.s === s.id && m(p.n))));
+    (cat === 'All' || PRODUCTS.some((p) => p.s === s.id && p.c === cat)) && (!t || m(s.n + ' ' + s.c) || PRODUCTS.some((p) => p.s === s.id && m(p.n))));
   const prods = PRODUCTS.filter((p) =>
-    (cat === 'All' || shopById(p.s)?.c === cat) && (!t || m(p.n + ' ' + (shopById(p.s)?.n ?? ''))));
+    (cat === 'All' || p.c === cat) && (!t || m(p.n + ' ' + (shopById(p.s)?.n ?? ''))) && (t || cat !== 'All' || HOT.has(p.id)));
   return (
     <>
       {!t && (
@@ -227,7 +228,8 @@ function CartDrawer() {
         {t.items.length > 0 && (
           <div className="df">
             <div className="ln"><span>Subtotal</span><span>{fmt(t.sub)}</span></div>
-            <div className="ln"><span>Delivery ({t.shops.length} {t.shops.length > 1 ? 'shops' : 'shop'})</span><span>{fmt(t.fee)}</span></div>
+            <div className="ln"><span>Delivery fee</span><span>{fmt(t.fee)}</span></div>
+            <div className="ln"><span>Service charge</span><span>{fmt(t.service)}</span></div>
             <div className="ln tot"><span>Total</span><span>{fmt(t.total)}</span></div>
             <button className="go" disabled>Checkout coming soon</button>
             <button className="clr" onClick={clear}>Clear cart</button>
@@ -240,10 +242,10 @@ function CartDrawer() {
 
 function CartBar() {
   const { open, setOpen } = useStore();
-  const { count, total } = useTotals();
+  const { count, sub } = useTotals();
   return (
     <button className={'bar' + (count > 0 && !open ? ' show' : '')} onClick={() => setOpen(true)}>
-      <span>{count} {count === 1 ? 'item' : 'items'} · View cart</span><span>{fmt(total)}</span>
+      <span>{count} {count === 1 ? 'item' : 'items'} · View cart</span><span>{fmt(sub)}</span>
     </button>
   );
 }
