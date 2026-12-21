@@ -1,14 +1,16 @@
 import type { CSSProperties } from 'react';
 
-export type Shop = { id: string; n: string; c: string; e: string; t: string; f: number; r?: number; g: [string, string] };
+export type Shop = { id: string; n: string; c: string; e: string; t: string; f: number; r?: number; img?: string; g: [string, string] };
 export type Product = { id: string; s: string; c: string; n: string; p: number; e: string };
 
-export const CATS = ['All', 'Shawarma', 'Small chops', 'Rice & pasta', 'Pastries', 'Grills & sides', 'Barbecue', 'Drinks'];
-export const CAT_ICON: Record<string, string> = { All: '✨', Shawarma: '🌯', 'Small chops': '🍢', 'Rice & pasta': '🍛', Pastries: '🥧', 'Grills & sides': '🍗', Barbecue: '🔥', Drinks: '🥤' };
+export const CAT_ICON: Record<string, string> = { All: '✨', Food: '🍲', Groceries: '🥬', Pharmacy: '💊', Drinks: '🥤', Household: '🧴', Bakery: '🥐', Fashion: '👗', Beauty: '💄', Electronics: '🔌' };
 
 export const SHOPS: Shop[] = [
-  { id: 'utalia', n: 'Utalia Food & Grill', c: 'Food', e: '🍗', t: '10–15 min', f: 1000, g: ['#ffe9b8', '#ffc857'] },
+  { id: 'utalia', n: 'Utalia Food & Grill', c: 'Food', e: '🍗', t: '10–15 min', f: 1000, img: '/shops/utalia.jpg', g: ['#ffe9b8', '#ffc857'] },
 ];
+
+// Chips on the home page: one per shop type (the shop's `c` value), built automatically from SHOPS.
+export const CATS = ['All', ...Array.from(new Set(SHOPS.map((s) => s.c)))];
 
 export const PRODUCTS: Product[] = [
   { id: 'u1', s: 'utalia', c: 'Shawarma', n: 'Chicken shawarma (1 wrap)', p: 6000, e: '🌯' },
@@ -53,9 +55,10 @@ export const PRODUCTS: Product[] = [
   { id: 'u40', s: 'utalia', c: 'Drinks', n: 'Mio Mio (takeout pack)', p: 1200, e: '🍽️' },
 ];
 
-export const HOT = new Set(['u1', 'u7', 'u19', 'u32', 'u35']);
-
 export const SERVICE_CHARGE = 500;
+
+// Menu photos: save a .jpg named after the item id (for example public/menu/u1.jpg). Items without a file keep their emoji.
+export const photo = (id: string) => `/menu/${id}.jpg`;
 
 export const shopById = (id: string) => SHOPS.find((s) => s.id === id);
 export const fmt = (n: number) => '₦' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');

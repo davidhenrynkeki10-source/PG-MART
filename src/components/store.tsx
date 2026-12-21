@@ -1,9 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { CAT_ICON, CATS, HOT, PRODUCTS, SERVICE_CHARGE, SHOPS, fmt, gs, shopById, type Product, type Shop } from '@/lib/data';
+import { CAT_ICON, CATS, PRODUCTS, SERVICE_CHARGE, photo, SHOPS, fmt, gs, shopById, type Product, type Shop } from '@/lib/data';
 
 type Cart = Record<string, number>;
 type Store = {
@@ -85,6 +86,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 }
 
+export function Pic({ src, alt, emoji, pos = 'center', sizes = '(max-width: 720px) 50vw, 320px' }: { src?: string; alt: string; emoji: string; pos?: string; sizes?: string }) {
+  const [bad, setBad] = useState(false);
+  if (!src || bad) return <>{emoji}</>;
+  return <Image src={src} alt={alt} fill sizes={sizes} style={{ objectFit: 'cover', objectPosition: pos }} onError={() => setBad(true)} />;
+}
+
 export function Qty({ id }: { id: string }) {
   const { cart, add } = useStore();
   const n = cart[id] ?? 0;
@@ -123,7 +130,7 @@ export function Header() {
           onChange={(e) => { setQ(e.target.value); goHome(); }} />
         <div className="chips">
           {CATS.map((c) => (
-            <button key={c} className={'chip' + (c === cat ? ' on' : '')} onClick={() => { setCat(c); goHome(); }}><span>{CAT_ICON[c]}</span>{c}</button>
+            <button key={c} className={'chip' + (c === cat ? ' on' : '')} onClick={() => { setCat(c); goHome(); }}><span>{CAT_ICON[c] ?? '🏪'}</span>{c}</button>
           ))}
         </div>
       </div>
@@ -135,7 +142,7 @@ function ShopCard({ s }: { s: Shop }) {
   return (
     <Link href={`/shops/${s.id}`} className="card">
       <div className="ph" style={gs(s)}>
-        <span className="em">{s.e}</span>
+        {s.img ? <Pic src={s.img} alt={s.n} emoji={s.e} pos="50% 12%" /> : <span className="em">{s.e}</span>}
         <span className="pill l">{s.t}</span>
         {s.r && <span className="pill r">★ {s.r}</span>}
       </div>
@@ -151,7 +158,7 @@ function ProductCard({ p }: { p: Product }) {
   const s = shopById(p.s)!;
   return (
     <div className="card pc">
-      <div className="ph" style={gs(s)}>{p.e}</div>
+      <div className="ph" style={gs(s)}><Pic src={photo(p.id)} alt={p.n} emoji={p.e} /></div>
       <div className="ci">
         <b>{p.n}</b><small>{s.n}</small>
         <div className="pr"><span>{fmt(p.p)}</span><Qty id={p.id} /></div>
@@ -165,9 +172,8 @@ export function HomeView() {
   const t = q.trim().toLowerCase();
   const m = (x: string) => x.toLowerCase().includes(t);
   const shops = SHOPS.filter((s) =>
-    (cat === 'All' || PRODUCTS.some((p) => p.s === s.id && p.c === cat)) && (!t || m(s.n + ' ' + s.c) || PRODUCTS.some((p) => p.s === s.id && m(p.n))));
-  const prods = PRODUCTS.filter((p) =>
-    (cat === 'All' || p.c === cat) && (!t || m(p.n + ' ' + (shopById(p.s)?.n ?? ''))) && (t || cat !== 'All' || HOT.has(p.id)));
+    (cat === 'All' || s.c === cat) && (!t || m(s.n + ' ' + s.c) || PRODUCTS.some((p) => p.s === s.id && m(p.n))));
+  const prods = t ? PRODUCTS.filter((p) => (cat === 'All' || shopById(p.s)?.c === cat) && m(p.n + ' ' + (shopById(p.s)?.n ?? ''))) : [];
   return (
     <>
       {!t && (
@@ -188,7 +194,7 @@ export function HomeView() {
       )}
       {prods.length > 0 && (
         <>
-          <div className="sec"><h2>Popular items</h2><span>{prods.length} items</span></div>
+          <div className="sec"><h2>Matching items</h2><span>{prods.length} items</span></div>
           <div className="gd">{prods.map((p, i) => <Reveal key={p.id} i={i}><ProductCard p={p} /></Reveal>)}</div>
         </>
       )}
@@ -218,7 +224,7 @@ function CartDrawer() {
             const s = shopById(p.s)!;
             return (
               <div className="row" key={p.id}>
-                <div className="ph" style={gs(s)}>{p.e}</div>
+                <div className="ph" style={gs(s)}><Pic src={photo(p.id)} alt={p.n} emoji={p.e} /></div>
                 <div className="t"><b>{p.n}</b><div className="mu">{s.n} · {fmt(p.p * n)}</div></div>
                 <Qty id={p.id} />
               </div>
