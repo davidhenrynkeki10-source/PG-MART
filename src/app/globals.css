@@ -89,3 +89,10 @@ a.card:active{transform:scale(.98)}
 @media(min-width:721px){.bar{display:none}}
 @media(max-width:720px){main{padding-bottom:100px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px -4px 6px;padding:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.chip em{font-style:normal;font-size:12px;opacity:.6}
+.stat{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.stat::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.stat.on{color:#12805c}
+.stat.off{color:#c92a15}

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { CAT_ICON, CATS, PRODUCTS, SERVICE_CHARGE, photo, SHOPS, fmt, gs, shopById, type Product, type Shop } from '@/lib/data';
+import { CAT_ICON, CATS, PRODUCTS, SERVICE_CHARGE, photo, shopStatus, SHOPS, fmt, gs, shopById, type Product, type Shop } from '@/lib/data';
 
 type Cart = Record<string, number>;
 type Store = {
@@ -138,6 +138,52 @@ export function Header() {
   );
 }
 
+function useMinute() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const t0 = setTimeout(tick, 0);
+    const t = setInterval(tick, 30000);
+    return () => { clearTimeout(t0); clearInterval(t); };
+  }, []);
+  return now;
+}
+
+export function OpenStatus({ s }: { s: Shop }) {
+  const now = useMinute();
+  const st = now ? shopStatus(s, now) : null;
+  if (!st) return null;
+  return <span className={'stat ' + (st.open ? 'on' : 'off')}>{st.label}</span>;
+}
+
+export function ShopMenu({ shopId }: { shopId: string }) {
+  const shop = shopById(shopId);
+  const items = PRODUCTS.filter((p) => p.s === shopId);
+  const sections = Array.from(new Set(items.map((p) => p.c)));
+  const [sec, setSec] = useState(sections[0]);
+  if (!shop) return null;
+  return (
+    <>
+      <div className="tabs">
+        {sections.map((c) => (
+          <button key={c} className={'chip' + (c === sec ? ' on' : '')} onClick={() => setSec(c)}>
+            {c} <em>{items.filter((p) => p.c === c).length}</em>
+          </button>
+        ))}
+      </div>
+      {items.filter((p) => p.c === sec).map((p, i) => (
+        <Reveal key={p.id} i={i}>
+          <div className="row">
+            <div className="ph" style={gs(shop)}><Pic src={photo(p.id)} alt={p.n} emoji={p.e} /></div>
+            <div className="t"><b>{p.n}</b><div className="mu">{fmt(p.p)}</div></div>
+            <Qty id={p.id} />
+          </div>
+        </Reveal>
+      ))}
+    </>
+  );
+}
+
 function ShopCard({ s }: { s: Shop }) {
   return (
     <Link href={`/shops/${s.id}`} className="card">
@@ -148,7 +194,7 @@ function ShopCard({ s }: { s: Shop }) {
       </div>
       <div className="ci">
         <b>{s.n}</b>
-        <div className="meta"><span>{s.c}</span></div>
+        <div className="meta"><span>{s.c}</span><OpenStatus s={s} /></div>
       </div>
     </Link>
   );

@@ -80,5 +80,5 @@ u38.jpg  =  Fresh juice (bottle or cup)
     https://unsplash.com/s/photos/fresh-juice
 u39.jpg  =  Fresh smoothie (bottle or cup)
     https://unsplash.com/s/photos/fruit-smoothie
-u40.jpg  =  Mio Mio (takeout pack)
+u40.jpg  =  Moin Moin (takeout pack)
     https://unsplash.com/s/photos/nigerian-food

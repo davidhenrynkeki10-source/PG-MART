@@ -1,12 +1,12 @@
 import type { CSSProperties } from 'react';
 
-export type Shop = { id: string; n: string; c: string; e: string; t: string; f: number; r?: number; img?: string; g: [string, string] };
+export type Shop = { id: string; n: string; c: string; e: string; t: string; f: number; r?: number; hours?: { open: string; close: string }; img?: string; g: [string, string] };
 export type Product = { id: string; s: string; c: string; n: string; p: number; e: string };
 
 export const CAT_ICON: Record<string, string> = { All: '✨', Food: '🍲', Groceries: '🥬', Pharmacy: '💊', Drinks: '🥤', Household: '🧴', Bakery: '🥐', Fashion: '👗', Beauty: '💄', Electronics: '🔌' };
 
 export const SHOPS: Shop[] = [
-  { id: 'utalia', n: 'Utalia Food & Grill', c: 'Food', e: '🍗', t: '10–15 min', f: 1000, img: '/shops/utalia.jpg', g: ['#ffe9b8', '#ffc857'] },
+  { id: 'utalia', n: 'Utalia Food & Grill', c: 'Food', e: '🍗', t: '10–15 min', f: 1000, hours: { open: '08:00', close: '22:00' }, img: '/shops/utalia.jpg', g: ['#ffe9b8', '#ffc857'] },
 ];
 
 // Chips on the home page: one per shop type (the shop's `c` value), built automatically from SHOPS.
@@ -52,13 +52,30 @@ export const PRODUCTS: Product[] = [
   { id: 'u37', s: 'utalia', c: 'Drinks', n: 'Parfait (cup or bowl)', p: 4000, e: '🍨' },
   { id: 'u38', s: 'utalia', c: 'Drinks', n: 'Fresh juice (bottle or cup)', p: 2000, e: '🧃' },
   { id: 'u39', s: 'utalia', c: 'Drinks', n: 'Fresh smoothie (bottle or cup)', p: 3500, e: '🥤' },
-  { id: 'u40', s: 'utalia', c: 'Drinks', n: 'Mio Mio (takeout pack)', p: 1200, e: '🍽️' },
+  { id: 'u40', s: 'utalia', c: 'Drinks', n: 'Moin Moin (takeout pack)', p: 1200, e: '🍽️' },
 ];
 
 export const SERVICE_CHARGE = 500;
 
 // Menu photos: save a .jpg named after the item id (for example public/menu/u1.jpg). Items without a file keep their emoji.
 export const photo = (id: string) => `/menu/${id}.jpg`;
+
+// Opening hours (24-hour clock, Nigeria time). A close time earlier than the open time means the shop closes after midnight.
+const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const clock = (t: string) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+export const hoursText = (s: Shop) => (s.hours ? `${clock(s.hours.open)} – ${clock(s.hours.close)}` : '');
+export function shopStatus(s: Shop, now: Date) {
+  if (!s.hours) return null;
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  const cur = get('hour') * 60 + get('minute');
+  const o = toMin(s.hours.open);
+  const c = toMin(s.hours.close);
+  const open = o === c ? true : o < c ? cur >= o && cur < c : cur >= o || cur < c;
+  return open
+    ? { open, label: `Open now · closes ${clock(s.hours.close)}` }
+    : { open, label: `Closed now · opens ${clock(s.hours.open)}` };
+}
 
 export const shopById = (id: string) => SHOPS.find((s) => s.id === id);
 export const fmt = (n: number) => '₦' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
