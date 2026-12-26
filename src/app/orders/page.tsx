@@ -43,7 +43,7 @@ export default function OrdersPage() {
       {orders?.map((o) => (
         <div className="card" key={o.id} style={{ marginBottom: 12 }}>
           <div className="ci">
-            <div className="ln"><b>{o.code} · {shopById(o.shop_id)?.name ?? o.shop_id}</b><span className={'badge ' + (o.payment_status === 'paid' ? 'ok' : 'warn')}>{o.payment_status === 'paid' ? 'Paid' : 'Awaiting payment'}</span></div>
+            <div className="ln"><b>{o.code} · {(shopById(o.shop_id) as { name?: string } | undefined)?.name ?? o.shop_id}</b><span className={'badge ' + (o.payment_status === 'paid' ? 'ok' : 'warn')}>{o.payment_status === 'paid' ? 'Paid' : 'Awaiting payment'}</span></div>
             <p className="mu">{new Date(o.created_at).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' })}</p>
             <p className="stt">{LABEL[o.status] ?? o.status}</p>
             {o.order_items.map((i) => <div className="ln" key={i.id}><span>{i.qty} × {i.name}</span><span>{fmt(i.unit_price * i.qty)}</span></div>)}
