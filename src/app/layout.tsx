@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
+import Link from 'next/link';
 import { Plus_Jakarta_Sans } from 'next/font/google';
+import { AuthProvider } from '@/components/auth';
 import { Header, StoreProvider } from '@/components/store';
 import './globals.css';
 
@@ -15,10 +17,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={jakarta.variable} data-scroll-behavior="smooth">
       <body>
+        <AuthProvider>
         <StoreProvider>
           <Header />
           <main className="wrap">{children}</main>
+          <footer className="wrap foot"><Link href="/login">Shop and rider login</Link></footer>
         </StoreProvider>
+        </AuthProvider>
       </body>
     </html>
   );

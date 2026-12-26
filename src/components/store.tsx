@@ -14,13 +14,13 @@ type Store = {
 };
 const Ctx = createContext<Store | null>(null);
 
-function useStore() {
+export function useStore() {
   const c = useContext(Ctx);
   if (!c) throw new Error('Wrap the app in StoreProvider');
   return c;
 }
 
-function useTotals() {
+export function useTotals() {
   const { cart } = useStore();
   const items = Object.entries(cart).flatMap(([id, n]) => {
     const p = PRODUCTS.find((x) => x.id === id);
@@ -122,9 +122,12 @@ export function Header() {
       <div className="wrap">
         <div className="top">
           <div className="loc"><small>Delivering to</small><b>📍 Pearl Gardens Estate</b></div>
-          <button className="cb" aria-label="Open cart" onClick={() => setOpen(true)}>
-            🛍{count > 0 && <i key={count}>{count}</i>}
-          </button>
+          <div className="act">
+            <Link href="/orders" className="cb" aria-label="My orders">🧾</Link>
+            <button className="cb" aria-label="Open cart" onClick={() => setOpen(true)}>
+              🛍{count > 0 && <i key={count}>{count}</i>}
+            </button>
+          </div>
         </div>
         <input className="sr" type="search" value={q} placeholder="Search shops, products, meals…" aria-label="Search"
           onChange={(e) => { setQ(e.target.value); goHome(); }} />
@@ -283,7 +286,7 @@ function CartDrawer() {
             <div className="ln"><span>Delivery fee</span><span>{fmt(t.fee)}</span></div>
             <div className="ln"><span>Service charge</span><span>{fmt(t.service)}</span></div>
             <div className="ln tot"><span>Total</span><span>{fmt(t.total)}</span></div>
-            <button className="go" disabled>Checkout coming soon</button>
+            <Link href="/checkout" className="go" onClick={() => setOpen(false)}>Checkout</Link>
             <button className="clr" onClick={clear}>Clear cart</button>
           </div>
         )}
