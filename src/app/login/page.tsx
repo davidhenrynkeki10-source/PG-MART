@@ -19,10 +19,16 @@ function StaffLogin() {
     if (!sb) { setMsg('The site is not connected yet.'); return; }
     setBusy(true);
     setMsg('');
-    const { error } = await sb.auth.signInWithPassword({ email, password });
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error || !data.user) { setBusy(false); setMsg(error?.message ?? 'Could not sign in'); return; }
+    let dest = next;
+    if (next === '/') {
+      const { data: p } = await sb.from('profiles').select('role').eq('id', data.user.id).single();
+      if (p?.role === 'vendor') dest = '/vendor';
+      else if (p?.role === 'rider' || p?.role === 'admin') dest = '/rider';
+    }
     setBusy(false);
-    if (error) { setMsg(error.message); return; }
-    router.push(next);
+    router.push(dest);
   }
 
   return (

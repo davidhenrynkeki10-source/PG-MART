@@ -1,6 +1,7 @@
 'use client';
 
 import type { Session } from '@supabase/supabase-js';
+import Link from 'next/link';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
@@ -42,4 +43,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signOut: async () => { await getSupabase()?.auth.signOut(); },
   };
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
+}
+
+export function StaffLink() {
+  const { role } = useAuth();
+  const rider = role === 'rider' || role === 'admin';
+  const href = rider ? '/rider' : role === 'vendor' ? '/vendor' : '/login';
+  const label = rider ? 'Open the rider screen' : role === 'vendor' ? 'Open the shop screen' : 'Shop and rider login';
+  return <Link href={href}>{label}</Link>;
 }

@@ -113,3 +113,8 @@ a.go{display:grid;place-items:center;text-decoration:none}
 .stt{margin:6px 0 10px;font-weight:600}
 .foot{padding:24px 16px 40px;text-align:center;font-size:13px}
 .foot a{color:var(--mu);text-decoration:none}
+.acts{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;height:44px;border-radius:14px;background:var(--br);color:#fff;font-weight:700}
+.btn.ghost{background:var(--sf);color:var(--tx)}
+.note{margin:6px 0;padding:8px 10px;border-radius:10px;background:#fff3df;color:#7a4300;font-size:14px}
+.stt.ok{color:#12805c}

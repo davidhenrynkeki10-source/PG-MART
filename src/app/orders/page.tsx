@@ -14,7 +14,7 @@ type Order = {
 };
 
 const LABEL: Record<string, string> = {
-  placed: 'Order placed', accepted: 'Accepted by the shop', preparing: 'Being prepared',
+  placed: 'Order placed', accepted: 'Order confirmed', preparing: 'Being prepared',
   ready: 'Ready for pickup', picked_up: 'On the way', delivered: 'Delivered', cancelled: 'Cancelled',
 };
 
