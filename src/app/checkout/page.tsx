@@ -12,7 +12,7 @@ export default function CheckoutPage() {
   const { clear } = useStore();
   const t = useTotals();
   const router = useRouter();
-  const [form, setForm] = useState({ name: '', phone: '', address: '', notes: '' });
+  const [form, setForm] = useState({ name: '', phone: '', email: '', address: '', notes: '' });
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -37,9 +37,21 @@ export default function CheckoutPage() {
       p_address: form.address,
       p_notes: form.notes || null,
     });
-    setBusy(false);
-    if (error) { setMsg(error.message); return; }
-    if (typeof data === 'string') rememberOrder(data);
+    if (error) { setBusy(false); setMsg(error.message); return; }
+    const orderId = typeof data === 'string' ? data : null;
+    if (orderId) rememberOrder(orderId);
+    if (orderId) {
+      try {
+        const r = await fetch('/api/paystack/init', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId, email: form.email }),
+        });
+        const j = (await r.json()) as { url?: string };
+        if (j.url) { clear(); window.location.href = j.url; return; }
+      } catch {}
+    }
+    // Payment could not start: the order is saved, and can be paid from My orders.
     clear();
     router.push('/orders');
   }
@@ -49,6 +61,7 @@ export default function CheckoutPage() {
       <h1>Checkout</h1>
       <input className="fi" placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required autoComplete="name" />
       <input className="fi" placeholder="Phone number" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required autoComplete="tel" />
+      <input className="fi" placeholder="Email for your receipt (optional)" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" />
       <textarea className="fi ta" placeholder="Delivery address in Pearl Gardens (house number, street)" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
       <textarea className="fi ta" placeholder="Note for the shop or rider (optional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
       <div className="card"><div className="ci">
@@ -59,8 +72,8 @@ export default function CheckoutPage() {
         <div className="ln tot"><span>Total</span><span>{fmt(t.total)}</span></div>
       </div></div>
       {msg && <p className="msg">{msg}</p>}
-      <p className="mu">Online payment is coming next. For now your order is saved as unpaid.</p>
-      <button className="go" disabled={busy}>{busy ? 'Placing order…' : 'Place order · ' + fmt(t.total)}</button>
+      <p className="mu">You will pay securely with Paystack on the next screen.</p>
+      <button className="go" disabled={busy}>{busy ? 'Please wait…' : 'Pay ' + fmt(t.total)}</button>
     </form>
   );
 }

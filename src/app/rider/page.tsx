@@ -125,7 +125,7 @@ export default function RiderPage() {
         <div className="card" key={o.id} style={{ marginBottom: 12 }}>
           <div className="ci">
             <div className="ln">
-              <b>{o.code} · {((shopById(o.shop_id) as Record<string, unknown> | undefined)?.name as string | undefined) ?? o.shop_id}</b>
+              <b>{o.code} · {shopById(o.shop_id)?.n ?? o.shop_id}</b>
               <span className="mu">{new Date(o.created_at).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' })}</span>
             </div>
             <p className="stt">{o.delivery_name} · <a href={'tel:' + o.delivery_phone} className="lnk">{o.delivery_phone}</a></p>
