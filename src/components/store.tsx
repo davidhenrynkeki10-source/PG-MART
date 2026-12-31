@@ -141,7 +141,7 @@ export function Header() {
   );
 }
 
-function useMinute() {
+export function useMinute() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
     const tick = () => setNow(new Date());

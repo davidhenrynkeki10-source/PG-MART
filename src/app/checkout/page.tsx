@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { useStore, useTotals } from '@/components/store';
-import { fmt } from '@/lib/data';
+import { useMinute, useStore, useTotals } from '@/components/store';
+import { fmt, shopById, shopStatus } from '@/lib/data';
 import { rememberOrder } from '@/lib/orders';
 import { getSupabase } from '@/lib/supabase';
 
@@ -12,9 +12,14 @@ export default function CheckoutPage() {
   const { clear } = useStore();
   const t = useTotals();
   const router = useRouter();
-  const [form, setForm] = useState({ name: '', phone: '', email: '', address: '', notes: '' });
+  const [form, setForm] = useState({ name: '', phone: '', address: '', notes: '' });
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const now = useMinute();
+  const shop = shopById(t.shops[0]);
+  const status = shop && now ? shopStatus(shop, now) : null;
+  const closed = status?.open === false;
+  const closedMsg = `${shop?.n} is closed, so orders are not being taken right now.`;
 
   if (!t.items.length) {
     return <div className="empty"><h3>Your cart is empty</h3><p><Link href="/" className="lnk">Browse shops</Link></p></div>;
@@ -25,6 +30,8 @@ export default function CheckoutPage() {
 
   async function place(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Checked again here, in case the shop closed while the form was open.
+    if (shop && shopStatus(shop, new Date())?.open === false) { setMsg(closedMsg); return; }
     const sb = getSupabase();
     if (!sb) { setMsg('Ordering is not available right now. Please try again later.'); return; }
     setBusy(true);
@@ -45,7 +52,7 @@ export default function CheckoutPage() {
         const r = await fetch('/api/paystack/init', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderId, email: form.email }),
+          body: JSON.stringify({ orderId }),
         });
         const j = (await r.json()) as { url?: string };
         if (j.url) { clear(); window.location.href = j.url; return; }
@@ -61,7 +68,6 @@ export default function CheckoutPage() {
       <h1>Checkout</h1>
       <input className="fi" placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required autoComplete="name" />
       <input className="fi" placeholder="Phone number" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required autoComplete="tel" />
-      <input className="fi" placeholder="Email for your receipt (optional)" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" />
       <textarea className="fi ta" placeholder="Delivery address in Pearl Gardens (house number, street)" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} required />
       <textarea className="fi ta" placeholder="Note for the shop or rider (optional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
       <div className="card"><div className="ci">
@@ -73,7 +79,8 @@ export default function CheckoutPage() {
       </div></div>
       {msg && <p className="msg">{msg}</p>}
       <p className="mu">You will pay securely with Paystack on the next screen.</p>
-      <button className="go" disabled={busy}>{busy ? 'Please wait…' : 'Pay ' + fmt(t.total)}</button>
+      {closed && <p className="msg">{closedMsg} {status?.label}.</p>}
+      <button className="go" disabled={busy || closed}>{closed ? 'Shop closed' : busy ? 'Please wait…' : 'Pay ' + fmt(t.total)}</button>
     </form>
   );
 }

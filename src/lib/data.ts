@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { PG_STORE_PRODUCTS } from './pg-store';
 
 export type Shop = { id: string; n: string; c: string; e: string; t: string; f: number; r?: number; hours?: { open: string; close: string }; img?: string; g: [string, string] };
 export type Product = { id: string; s: string; c: string; n: string; p: number; e: string };
@@ -7,6 +8,7 @@ export const CAT_ICON: Record<string, string> = { All: '✨', Food: '🍲', Groc
 
 export const SHOPS: Shop[] = [
   { id: 'utalia', n: 'Utalia Food & Grill', c: 'Food', e: '🍗', t: '10–15 min', f: 1000, hours: { open: '08:00', close: '22:00' }, img: '/shops/utalia.jpg', g: ['#ffe9b8', '#ffc857'] },
+  { id: 'pg-store', n: 'PG Mart', c: 'Groceries', e: '🛒', t: '10–15 min', f: 2000, hours: { open: '08:00', close: '22:00' }, g: ['#d9f2dd', '#8fd19e'] },
 ];
 
 // Chips on the home page: one per shop type (the shop's `c` value), built automatically from SHOPS.
@@ -53,6 +55,7 @@ export const PRODUCTS: Product[] = [
   { id: 'u38', s: 'utalia', c: 'Drinks', n: 'Fresh juice (bottle or cup)', p: 2000, e: '🧃' },
   { id: 'u39', s: 'utalia', c: 'Drinks', n: 'Fresh smoothie (bottle or cup)', p: 3500, e: '🥤' },
   { id: 'u40', s: 'utalia', c: 'Drinks', n: 'Moin Moin (takeout pack)', p: 1200, e: '🍽️' },
+  ...PG_STORE_PRODUCTS,
 ];
 
 export const SERVICE_CHARGE = 500;
