@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pg12",
+    "section": "Beverages & Dairy",
+    "name": "Dano Cool cow milk powder sachet 14g",
+    "price": 200,
+    "candidates": []
+  },
+  {
+    "id": "pg13",
+    "section": "Beverages & Dairy",
+    "name": "Nescafé Original 3-in-1 sachet 25g",
+    "price": 300,
+    "candidates": []
+  },
+  {
+    "id": "pg14",
+    "section": "Beverages & Dairy",
+    "name": "Nestlé Milo Activ-Go sachet 20g",
+    "price": 300,
+    "candidates": []
+  },
+  {
+    "id": "pg15",
+    "section": "Beverages & Dairy",
+    "name": "Peak full cream instant milk powder sachet 14g",
+    "price": 300,
+    "candidates": []
+  },
+  {
+    "id": "pg16",
+    "section": "Beverages & Dairy",
+    "name": "Nescafé Classic tin 50g",
+    "price": 6500,
+    "candidates": []
+  },
+  {
+    "id": "pg17",
+    "section": "Beverages & Dairy",
+    "name": "Nature Sip parfait 400ml",
+    "price": 4500,
+    "candidates": []
+  },
+  {
+    "id": "pg18",
+    "section": "Beverages & Dairy",
+    "name": "Hollandia evaporated milk 190g",
+    "price": 1350,
+    "candidates": []
+  },
+  {
+    "id": "pg19",
+    "section": "Beverages & Dairy",
+    "name": "Three Crowns powdered milk refill 320g",
+    "price": 4300,
+    "candidates": []
+  },
+  {
+    "id": "pg20",
+    "section": "Beverages & Dairy",
+    "name": "Dangote sugar 250g",
+    "price": 700,
+    "candidates": []
+  },
+  {
+    "id": "pg21",
+    "section": "Beverages & Dairy",
+    "name": "Dano full cream milk powder 350g",
+    "price": 6750,
+    "candidates": []
+  }
+]

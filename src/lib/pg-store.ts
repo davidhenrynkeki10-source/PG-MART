@@ -1,4 +1,4 @@
-// PG Store catalogue. One item per line: number|name|price in naira.
+// PG Store catalogue. One item per line: number|name|price in naira|description (optional).
 // The number is the item's permanent id (pg1, pg2, …): never reuse or renumber it. New items take the next free number.
 // Prices must match the `products` table in Supabase, which is what customers are charged.
 const SECTIONS: [section: string, emoji: string, lines: string][] = [
@@ -12,10 +12,10 @@ const SECTIONS: [section: string, emoji: string, lines: string][] = [
 7|Baking soda|2500
 `],
   ['Quick Fix Combos', '🍱', `
-8|Noodle fix combo|1550
-9|Morning starter combo|2510
-10|Bread and eggs combo|3510
-11|Bread and coffee combo|2310
+8|Noodle fix combo|1550|2 Indomie noodles 70g, 2 eggs and a portion of Cameroon pepper
+9|Morning starter combo|1750|Treos bread 800g, Milo sachet and Dano milk sachet
+10|Bread and eggs combo|3000|Treos bread 800g and eggs by 6
+11|Bread and coffee combo|1650|Treos bread 800g and Nescafé 3-in-1 sachet 25g
 `],
   ['Beverages & Dairy', '🥛', `
 12|Dano Cool cow milk powder sachet 14g|200
@@ -328,7 +328,7 @@ const SECTIONS: [section: string, emoji: string, lines: string][] = [
 
 export const PG_STORE_PRODUCTS = SECTIONS.flatMap(([c, e, lines]) =>
   lines.trim().split('\n').map((line) => {
-    const [num, n, price] = line.split('|');
-    return { id: `pg${num}`, s: 'pg-store', c, n, p: Number(price), e };
+    const [num, n, price, d] = line.split('|');
+    return { id: `pg${num}`, s: 'pg-store', c, n, d, p: Number(price), e };
   }),
 );

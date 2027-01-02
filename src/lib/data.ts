@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { PG_STORE_PRODUCTS } from './pg-store';
 
 export type Shop = { id: string; n: string; c: string; e: string; t: string; f: number; r?: number; hours?: { open: string; close: string }; img?: string; g: [string, string] };
-export type Product = { id: string; s: string; c: string; n: string; p: number; e: string };
+export type Product = { id: string; s: string; c: string; n: string; d?: string; p: number; e: string };
 
 export const CAT_ICON: Record<string, string> = { All: '✨', Food: '🍲', Groceries: '🥬', Pharmacy: '💊', Drinks: '🥤', Household: '🧴', Bakery: '🥐', Fashion: '👗', Beauty: '💄', Electronics: '🔌' };
 

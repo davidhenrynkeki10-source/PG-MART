@@ -178,7 +178,7 @@ export function ShopMenu({ shopId }: { shopId: string }) {
         <Reveal key={p.id} i={i}>
           <div className="row">
             <div className="ph" style={gs(shop)}><Pic src={photo(p.id)} alt={p.n} emoji={p.e} /></div>
-            <div className="t"><b>{p.n}</b><div className="mu">{fmt(p.p)}</div></div>
+            <div className="t"><b>{p.n}</b>{p.d && <div className="mu">{p.d}</div>}<div className="mu">{fmt(p.p)}</div></div>
             <Qty id={p.id} />
           </div>
         </Reveal>
@@ -209,7 +209,7 @@ function ProductCard({ p }: { p: Product }) {
     <div className="card pc">
       <div className="ph" style={gs(s)}><Pic src={photo(p.id)} alt={p.n} emoji={p.e} /></div>
       <div className="ci">
-        <b>{p.n}</b><small>{s.n}</small>
+        <b>{p.n}</b><small>{s.n}</small>{p.d && <small>{p.d}</small>}
         <div className="pr"><span>{fmt(p.p)}</span><Qty id={p.id} /></div>
       </div>
     </div>
